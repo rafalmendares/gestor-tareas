@@ -1,0 +1,68 @@
+<div class="container">
+    <header class="header">
+        <div>
+            <h1>Gestor de tareas</h1>
+            <p>Organiza tus actividades</p>
+        </div>
+
+        <button class="logout-button" (click)="cerrarSesion()">
+            Cerrar sesión
+        </button>
+    </header>
+
+    <section class="form-card">
+        <h2>Agregar nueva tarea</h2>
+
+        <form (ngSubmit)="agregarTarea()">
+            <div class="form-group">
+                <label for="titulo">Título</label>
+                <input
+                    type="text"
+                    id="titulo"
+                    name="titulo"
+                    [(ngModel)]="titulo"
+                    placeholder="Nombre de la tarea"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="descripcion">Descripción</label>
+                <textarea
+                    id="descripcion"
+                    name="descripcion"
+                    [(ngModel)]="descripcion"
+                    placeholder="Describe la tarea"
+                    required
+                ></textarea>
+            </div>
+
+            <p class="error" *ngIf="error">{{ error }}</p>
+
+            <button type="submit" class="add-button">
+                Agregar tarea
+            </button>
+        </form>
+    </section>
+
+    <section class="tasks-section">
+        <h2>Mis tareas</h2>
+
+        <div class="task-list">
+            <article class="task-card" *ngFor="let tarea of tareas$ | async">
+                <div>
+                    <h3>{{ tarea.titulo }}</h3>
+                    <p>{{ tarea.descripcion }}</p>
+                </div>
+
+                <span class="status">
+                    {{ tarea.completada ? 'Completada' : 'Pendiente' }}
+                </span>
+            </article>
+        </div>
+
+        <p class="empty-message" *ngIf="(tareas$ | async)?.length === 0">
+            No hay tareas registradas.
+        </p>
+    </section>
+</div>
